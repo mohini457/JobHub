@@ -73,37 +73,44 @@ const BrowseJobs = () => {
       <div className="browse-layout">
         
         {/* Sidebar Filters */}
-        <aside className="filters-sidebar">
-          <div className="filters-header">
-            <h3>Filter Jobs</h3>
-            <button className="btn-link" onClick={handleClearFilters}>
-              Clear All
+        <aside className="filters-sidebar-enhanced card">
+          <div className="filters-header-enhanced">
+            <h3>Refine Search</h3>
+            <button className="btn-clear-filters" onClick={handleClearFilters}>
+              Reset All
             </button>
           </div>
           
-          <form onSubmit={handleApplyFilters} className="filters-form">
-            <div className="form-group">
-              <label htmlFor="search">Search Keywords</label>
-              <input
-                id="search"
-                type="text"
-                className="form-control"
-                placeholder="Title or Company..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
+          <form onSubmit={handleApplyFilters} className="filters-form-enhanced">
+            
+            <div className="form-group-icon">
+              <label htmlFor="search">Keywords</label>
+              <div className="input-icon-wrapper">
+                <span className="input-inside-icon">🔍</span>
+                <input
+                  id="search"
+                  type="text"
+                  className="form-control form-control-icon"
+                  placeholder="Job title or keywords..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </div>
             </div>
 
-            <div className="form-group">
+            <div className="form-group-icon">
               <label htmlFor="location">Location</label>
-              <input
-                id="location"
-                type="text"
-                className="form-control"
-                placeholder="City, State or Remote..."
-                value={location}
-                onChange={(e) => setLocation(e.target.value)}
-              />
+              <div className="input-icon-wrapper">
+                <span className="input-inside-icon">📍</span>
+                <input
+                  id="location"
+                  type="text"
+                  className="form-control form-control-icon"
+                  placeholder="e.g. Bangalore, Remote..."
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                />
+              </div>
             </div>
 
             <div className="form-group">
@@ -114,7 +121,7 @@ const BrowseJobs = () => {
                 value={jobType}
                 onChange={(e) => setJobType(e.target.value)}
               >
-                <option value="">All Types</option>
+                <option value="">All Employment Types</option>
                 <option value="Full-time">Full-time</option>
                 <option value="Part-time">Part-time</option>
                 <option value="Contract">Contract</option>
@@ -130,7 +137,7 @@ const BrowseJobs = () => {
                 value={experience}
                 onChange={(e) => setExperience(e.target.value)}
               >
-                <option value="">All Levels</option>
+                <option value="">All Experience Levels</option>
                 <option value="Entry Level">Entry Level</option>
                 <option value="Mid Level">Mid Level</option>
                 <option value="Senior Level">Senior Level</option>
@@ -138,37 +145,42 @@ const BrowseJobs = () => {
               </select>
             </div>
 
-            <button type="submit" className="btn btn-primary btn-full-width">
-              Apply Filters
+            <button type="submit" className="btn btn-primary btn-full-width btn-apply-filters mt-15">
+              Search Opportunities
             </button>
           </form>
         </aside>
 
         {/* Jobs List Area */}
-        <main className="jobs-list-area">
-          <div className="list-header">
-            <h2>Available Job Positions</h2>
-            <p>{jobs.length} job{jobs.length !== 1 ? 's' : ''} found</p>
+        <main className="jobs-list-area-enhanced">
+          <div className="list-header-enhanced">
+            <div>
+              <h2>Search Results</h2>
+              <p className="sub-title">{jobs.length} relevant position{jobs.length !== 1 ? 's' : ''} matching your profile.</p>
+            </div>
           </div>
 
           {loading ? (
-            <div className="loading-container card">
+            <div className="loading-container-enhanced card">
               <div className="spinner"></div>
-              <p>Loading matching job opportunities...</p>
+              <p>Searching through databases...</p>
             </div>
           ) : error ? (
             <div className="alert alert-error">{error}</div>
           ) : jobs.length === 0 ? (
-            <div className="empty-state card text-center">
-              <span className="empty-icon">🔍</span>
-              <h3>No Jobs Match Your Criteria</h3>
-              <p>Try modifying your search keywords or adjusting your filters to see more results.</p>
-              <button className="btn btn-primary" onClick={handleClearFilters}>
-                View All Jobs
+            /* Beautiful Empty State for No Search Results */
+            <div className="empty-state-search card text-center">
+              <div className="empty-state-search-icon">🔍</div>
+              <h2>No Matching Results</h2>
+              <p className="empty-state-search-text">
+                We couldn't find any job postings matching your current filter selection. Try adjusting your keywords, locations, or clear all filters to see more listings.
+              </p>
+              <button className="btn btn-primary mt-15" onClick={handleClearFilters}>
+                Clear All Filters
               </button>
             </div>
           ) : (
-            <div className="jobs-list-grid">
+            <div className="jobs-list-grid-enhanced">
               {jobs.map((job) => (
                 <JobCard key={job._id} job={job} />
               ))}

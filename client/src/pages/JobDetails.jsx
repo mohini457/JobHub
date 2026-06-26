@@ -108,112 +108,128 @@ const JobDetails = () => {
   };
 
   return (
-    <div className="job-details-page container page-padding">
-      <Link to="/browse" className="btn-back">
+    <div className="job-details-page-enhanced container page-padding">
+      <Link to="/browse" className="btn-back-link">
         &larr; Back to Browse Jobs
       </Link>
 
-      <div className="details-layout">
+      {/* Unified Modern Card Wrapping Everything */}
+      <div className="details-unified-card card">
         
-        {/* Main Details Section */}
-        <main className="details-main card">
-          <div className="details-header-wrapper">
-            <div 
-              className="details-company-logo" 
-              style={{ backgroundColor: avatarColor(job.company) }}
-            >
-              {job.company.charAt(0).toUpperCase()}
-            </div>
-            <div className="details-title-box">
-              <h2>{job.title}</h2>
-              <p className="details-company-name">{job.company}</p>
-              <p className="details-location">📍 {job.location}</p>
+        {/* Header Block */}
+        <div className="details-header-block">
+          <div 
+            className="details-company-logo-enhanced" 
+            style={{ backgroundColor: avatarColor(job.company) }}
+          >
+            {job.company.charAt(0).toUpperCase()}
+          </div>
+          <div className="details-title-box-enhanced">
+            <h2>{job.title}</h2>
+            <div className="details-sub-header">
+              <span className="details-company">{job.company}</span>
+              <span className="details-dot">•</span>
+              <span className="details-location">📍 {job.location}</span>
             </div>
           </div>
+        </div>
 
-          <hr className="divider" />
+        <hr className="divider" />
 
-          <section className="details-section">
-            <h3>Job Description</h3>
-            <div className="description-text">
-              {job.description.split('\n').map((para, i) => (
-                <p key={i}>{para}</p>
-              ))}
-            </div>
-          </section>
+        {/* Overview Grid Section */}
+        <div className="details-meta-highlights-grid">
+          <div className="highlight-item">
+            <span className="highlight-label">Salary Range</span>
+            <span className="highlight-value">💵 {job.salary}</span>
+          </div>
+          <div className="highlight-item">
+            <span className="highlight-label">Experience Level</span>
+            <span className="highlight-value">⏱ {job.experience}</span>
+          </div>
+          <div className="highlight-item">
+            <span className="highlight-label">Job Type</span>
+            <span className="highlight-value">💼 {job.jobType}</span>
+          </div>
+          <div className="highlight-item">
+            <span className="highlight-label">Date Posted</span>
+            <span className="highlight-value">
+              📅 {new Date(job.createdAt).toLocaleDateString(undefined, {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+              })}
+            </span>
+          </div>
+        </div>
 
-          <section className="details-section">
-            <h3>Required Skills</h3>
-            <div className="skills-container">
-              {job.skills && job.skills.map((skill, index) => (
-                <span key={index} className="skill-tag">{skill}</span>
-              ))}
-            </div>
-          </section>
-        </main>
+        <hr className="divider" />
 
-        {/* Sidebar Info & Action Board */}
-        <aside className="details-sidebar">
-          <div className="sidebar-card card">
-            <h3>Job Overview</h3>
-            
-            <ul className="overview-list">
-              <li>
-                <span className="overview-label">Job Type</span>
-                <span className="overview-value">{job.jobType}</span>
-              </li>
-              <li>
-                <span className="overview-label">Salary Range</span>
-                <span className="overview-value">{job.salary}</span>
-              </li>
-              <li>
-                <span className="overview-label">Experience</span>
-                <span className="overview-value">{job.experience}</span>
-              </li>
-              <li>
-                <span className="overview-label">Posted On</span>
-                <span className="overview-value">
-                  {new Date(job.createdAt).toLocaleDateString(undefined, {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric',
-                  })}
-                </span>
-              </li>
-            </ul>
+        {/* Required Skills Section */}
+        <section className="details-body-section">
+          <h3>Required Skills</h3>
+          <div className="details-skills-container">
+            {job.skills && job.skills.map((skill, index) => (
+              <span key={index} className="details-skill-badge">{skill}</span>
+            ))}
+          </div>
+        </section>
 
+        {/* Full Job Description Section */}
+        <section className="details-body-section">
+          <h3>Job Description</h3>
+          <div className="details-description-text">
+            {job.description.split('\n').map((para, i) => (
+              <p key={i}>{para}</p>
+            ))}
+          </div>
+        </section>
+
+        <hr className="divider" />
+
+        {/* Actions Row at the bottom of the card */}
+        <div className="details-actions-row">
+          <button 
+            className="btn btn-outline" 
+            onClick={() => navigate(-1)}
+          >
+            &larr; Back
+          </button>
+          
+          <div className="actions-right-side">
             {/* Actions for Candidate / Guest */}
             {(!isAuthenticated || user.role === 'candidate') && (
-              <div className="sidebar-actions">
+              <>
                 <button
-                  className={`btn btn-full-width ${isApplied ? 'btn-success' : 'btn-primary'}`}
+                  className={`btn btn-outline ${isSaved ? 'btn-saved-active' : ''}`}
+                  onClick={handleSaveToggle}
+                >
+                  {isSaved ? '★ Saved' : '☆ Save Job'}
+                </button>
+                <button
+                  className={`btn ${isApplied ? 'btn-success' : 'btn-primary'}`}
                   onClick={handleApply}
                   disabled={isApplied}
                 >
                   {isApplied ? '✓ Applied' : 'Apply Now'}
                 </button>
-                <button
-                  className={`btn btn-outline btn-full-width ${isSaved ? 'btn-active-save' : ''}`}
-                  onClick={handleSaveToggle}
-                >
-                  {isSaved ? '★ Saved' : '☆ Save Job'}
-                </button>
-              </div>
+              </>
             )}
 
-            {/* Warning note for Recruiters */}
+            {/* Note/Actions for Recruiter */}
             {isAuthenticated && user.role === 'recruiter' && (
-              <div className="recruiter-note">
-                <p>You are logged in as a Recruiter. Candidates will see "Apply Now" and "Save Job" options here.</p>
-                {job.recruiterId === user._id && (
-                  <Link to={`/edit-job/${job._id}`} className="btn btn-outline btn-full-width text-center">
-                    Edit This Post
+              <div className="recruiter-details-actions">
+                {job.recruiterId === user._id ? (
+                  <Link to={`/edit-job/${job._id}`} className="btn btn-primary">
+                    ✏️ Edit This Job Post
                   </Link>
+                ) : (
+                  <span className="recruiter-view-note">Viewing as Recruiter</span>
                 )}
               </div>
             )}
           </div>
-        </aside>
+        </div>
+
       </div>
     </div>
   );

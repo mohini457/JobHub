@@ -15,9 +15,9 @@ const JobCard = ({ job, onSaveToggle }) => {
 
   // Handle saving/unsaving the job
   const handleSave = (e) => {
-    e.preventDefault(); // Prevent navigating if wrapped in a link
+    e.preventDefault();
     if (!isAuthenticated || user.role !== 'candidate') {
-      alert('Please login as a candidate to save jobs.');
+      alert('Please log in as a candidate to save jobs.');
       return;
     }
 
@@ -25,18 +25,15 @@ const JobCard = ({ job, onSaveToggle }) => {
     let updated;
 
     if (isSaved) {
-      // Remove from saved list
       updated = saved.filter((savedJob) => savedJob._id !== job._id);
       setIsSaved(false);
     } else {
-      // Add to saved list
       updated = [...saved, job];
       setIsSaved(true);
     }
 
     localStorage.setItem('jobhub_saved_jobs', JSON.stringify(updated));
     
-    // Optional callback to refresh parent list if we are on the Saved Jobs page
     if (onSaveToggle) {
       onSaveToggle(job._id);
     }
@@ -50,37 +47,25 @@ const JobCard = ({ job, onSaveToggle }) => {
   };
 
   return (
-    <div className="job-card">
+    <div className="job-card-enhanced card">
       <div className="job-card-header">
-        {/* Company Logo Placeholder */}
+        {/* Company Logo/Icon */}
         <div 
-          className="company-logo" 
+          className="company-logo-enhanced" 
           style={{ backgroundColor: getAvatarColor(job.company) }}
         >
           {job.company.charAt(0).toUpperCase()}
         </div>
         
         <div className="job-title-wrapper">
-          <h3 className="job-title">{job.title}</h3>
+          <h3 className="job-title"><Link to={`/jobs/${job._id}`}>{job.title}</Link></h3>
           <p className="job-company">{job.company}</p>
         </div>
-
-        {/* Saved/Bookmark Button (Shown only to Candidates or Guests) */}
-        {(!isAuthenticated || user.role === 'candidate') && (
-          <button 
-            className={`save-btn ${isSaved ? 'saved' : ''}`} 
-            onClick={handleSave}
-            title={isSaved ? 'Unsave Job' : 'Save Job'}
-            aria-label={isSaved ? 'Unsave Job' : 'Save Job'}
-          >
-            <span className="bookmark-icon">★</span>
-          </button>
-        )}
       </div>
 
       <div className="job-card-body">
-        {/* Job Details Badges */}
-        <div className="job-meta-grid">
+        {/* Job Details Meta Badges */}
+        <div className="job-meta-grid-enhanced">
           <div className="meta-item">
             <span className="meta-icon">📍</span> {job.location}
           </div>
@@ -95,21 +80,31 @@ const JobCard = ({ job, onSaveToggle }) => {
           </div>
         </div>
 
-        {/* Skills Snippet */}
-        <div className="job-skills-snippet">
+        {/* Skills rounded badges */}
+        <div className="job-skills-snippet-enhanced">
           {job.skills && job.skills.slice(0, 3).map((skill, index) => (
-            <span key={index} className="skill-badge">{skill}</span>
+            <span key={index} className="skill-badge-pill">{skill}</span>
           ))}
           {job.skills && job.skills.length > 3 && (
-            <span className="skill-badge-more">+{job.skills.length - 3} more</span>
+            <span className="skill-badge-pill-more">+{job.skills.length - 3} more</span>
           )}
         </div>
       </div>
 
-      <div className="job-card-footer">
-        <Link to={`/jobs/${job._id}`} className="btn btn-outline btn-full-width text-center">
+      {/* View Details and Save Job Action Buttons */}
+      <div className="job-card-footer-enhanced">
+        <Link to={`/jobs/${job._id}`} className="btn btn-primary btn-sm flex-1">
           View Details
         </Link>
+        {(!isAuthenticated || user.role === 'candidate') && (
+          <button 
+            className={`btn btn-outline btn-sm ${isSaved ? 'btn-saved-active' : ''}`} 
+            onClick={handleSave}
+            title={isSaved ? 'Unsave Job' : 'Save Job'}
+          >
+            {isSaved ? '★ Saved' : '☆ Save'}
+          </button>
+        )}
       </div>
     </div>
   );

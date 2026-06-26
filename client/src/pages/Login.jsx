@@ -10,77 +10,119 @@ const Login = () => {
   // Form states
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState(null);
+  
+  // Validation errors states
+  const [emailError, setEmailError] = useState(null);
+  const [passwordError, setPasswordError] = useState(null);
+  const [generalError, setGeneralError] = useState(null);
   const [loading, setLoading] = useState(false);
+
+  // Form validator
+  const validateForm = () => {
+    let isValid = true;
+    
+    if (!email) {
+      setEmailError('Email address is required.');
+      isValid = false;
+    } else if (!/\S+@\S+\.\S+/.test(email)) {
+      setEmailError('Please enter a valid email address.');
+      isValid = false;
+    } else {
+      setEmailError(null);
+    }
+
+    if (!password) {
+      setPasswordError('Password is required.');
+      isValid = false;
+    } else if (password.length < 6) {
+      setPasswordError('Password must be at least 6 characters.');
+      isValid = false;
+    } else {
+      setPasswordError(null);
+    }
+
+    return isValid;
+  };
 
   // Form submit handler
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!email || !password) {
-      setError('Please enter both email and password.');
+    
+    if (!validateForm()) {
       return;
     }
 
     try {
       setLoading(true);
-      setError(null);
+      setGeneralError(null);
 
       const res = await loginUser({ email, password });
       
-      // Update global AuthContext state
       login(res.data, res.data.token);
 
-      // Role-based redirection
       if (res.data.role === 'recruiter') {
         navigate('/dashboard');
       } else {
         navigate('/browse');
       }
     } catch (err) {
-      setError(err.message || 'Login failed. Check your credentials.');
+      setGeneralError(err.message || 'Login failed. Please check your credentials.');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="auth-page container page-padding">
-      <div className="auth-card card">
+    <div className="auth-page-enhanced container page-padding">
+      <div className="auth-card-enhanced card">
         <div className="auth-header text-center">
           <h2>Welcome Back</h2>
           <p>Stay updated on your professional world</p>
         </div>
 
-        {error && <div className="alert alert-error">{error}</div>}
+        {generalError && <div className="alert alert-error mb-20">{generalError}</div>}
 
-        <form onSubmit={handleSubmit} className="auth-form">
-          <div className="form-group">
-            <label htmlFor="email">Email address</label>
-            <input
-              id="email"
-              type="email"
-              className="form-control"
-              placeholder="e.g. candidate@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
+        <form onSubmit={handleSubmit} className="auth-form-enhanced">
+          
+          <div className="form-group-icon">
+            <label htmlFor="email">Email Address</label>
+            <div className="input-icon-wrapper">
+              <span className="input-inside-icon">✉️</span>
+              <input
+                id="email"
+                type="email"
+                className={`form-control form-control-icon ${emailError ? 'is-invalid' : ''}`}
+                placeholder="e.g. candidate@example.com"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (emailError) setEmailError(null);
+                }}
+              />
+            </div>
+            {emailError && <span className="inline-validation-error">{emailError}</span>}
           </div>
 
-          <div className="form-group">
+          <div className="form-group-icon">
             <label htmlFor="password">Password</label>
-            <input
-              id="password"
-              type="password"
-              className="form-control"
-              placeholder="Min. 6 characters"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
+            <div className="input-icon-wrapper">
+              <span className="input-inside-icon">🔒</span>
+              <input
+                id="password"
+                type="password"
+                className={`form-control form-control-icon ${passwordError ? 'is-invalid' : ''}`}
+                placeholder="Enter password..."
+                value={password}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  if (passwordError) setPasswordError(null);
+                }}
+              />
+            </div>
+            {passwordError && <span className="inline-validation-error">{passwordError}</span>}
           </div>
 
-          <button type="submit" className="btn btn-primary btn-full-width" disabled={loading}>
+          <button type="submit" className="btn btn-primary btn-full-width btn-lg mt-15" disabled={loading}>
             {loading ? 'Logging in...' : 'Sign In'}
           </button>
         </form>

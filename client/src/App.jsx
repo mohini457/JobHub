@@ -20,6 +20,7 @@ import AddJob from './pages/AddJob';
 import EditJob from './pages/EditJob';
 import About from './pages/About';
 import SavedJobs from './pages/SavedJobs';
+import NotFound from './pages/NotFound';
 
 // Global stylesheet imports
 import './App.css';
@@ -79,8 +80,8 @@ function App() {
                 }
               />
 
-              {/* Fallback Route redirects to Home */}
-              <Route path="*" element={<Home />} />
+              {/* Fallback Route renders Custom NotFound Page */}
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
 

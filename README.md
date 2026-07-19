@@ -2,6 +2,13 @@
 
 > A modern **MERN Stack Job Portal** that connects recruiters with job seekers through a clean, responsive, and user-friendly platform.
 
+## 🌐 Live Demo
+
+- **Frontend:** https://job-hub-mauve.vercel.app
+- **Backend API:** https://jobhub-tpcr.onrender.com
+
+> **Note:** The backend is hosted on Render's free tier, so the first request may take 30–60 seconds if the server is waking up.
+
 ---
 
 ## ✨ Features
@@ -18,22 +25,22 @@
 
 ## 🛠️ Tech Stack
 
-**Frontend**
+### Frontend
 - React.js
 - HTML5
 - CSS3
 - JavaScript
 - Axios
 
-**Backend**
+### Backend
 - Node.js
 - Express.js
 
-**Database**
+### Database
 - MongoDB
 - Mongoose
 
-**Authentication**
+### Authentication
 - JWT
 - bcrypt
 
@@ -55,16 +62,6 @@ cd ../server
 npm install
 npm run dev
 ```
-
----
-
-## 🚀 Future Enhancements
-
-- 📄 Resume Upload
-- 🤖 AI Job Recommendations
-- 🏢 Company Profiles
-- 📧 Email Notifications
-- 📊 Application Tracking
 
 ---
 
